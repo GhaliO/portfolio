@@ -1,292 +1,314 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Ghali Ouaritini | Portfolio</title>
-  <meta name="description" content="Portfolio of Ghali Ouaritini with projects in software engineering, machine learning, Power BI dashboards, and web development."/>
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-  <!-- Custom overrides -->
-  <link rel="stylesheet" href="custom.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghali Ouaritini | Data, BI &amp; AI Engineering</title>
+  <meta name="description" content="Ghali Ouaritini is a software engineer and MBA building data pipelines, dashboards, and AI tools that teams actually use. Based in Erie, PA. Open to relocation and remote.">
+  <link rel="canonical" href="https://ghalio.github.io/portfolio/">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- Link previews (LinkedIn, Slack, X). These need full URLs, not relative ones. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ghali Ouaritini">
+  <meta property="og:url" content="https://ghalio.github.io/portfolio/">
+  <meta property="og:title" content="Ghali Ouaritini | Data, BI &amp; AI Engineering">
+  <meta property="og:description" content="Software engineer &amp; MBA building data pipelines, dashboards, and AI tools that teams actually use.">
+  <meta property="og:image" content="https://ghalio.github.io/portfolio/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ghali Ouaritini. Data pipelines, dashboards, and AI tools that teams actually use.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ghali Ouaritini | Data, BI &amp; AI Engineering">
+  <meta name="twitter:description" content="Software engineer &amp; MBA building data pipelines, dashboards, and AI tools that teams actually use.">
+  <meta name="twitter:image" content="https://ghalio.github.io/portfolio/assets/images/og-image.png">
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <script>
+    // Runs before the first paint so the page never flashes the wrong theme.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) { /* storage blocked */ }
+      var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script src="js/projects.js" defer></script>
+  <script src="js/illustrations.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="#">GO • Portfolio</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div id="nav" class="collapse navbar-collapse">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-          <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
-        </ul>
-        <a class="btn btn-sm btn-brand ms-lg-3" href="#projects">
-          <i class="bi bi-rocket-takeoff me-1"></i>View Projects
-        </a>
-      </div>
-    </div>
-  </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Hero / About -->
-  <header id="about" class="hero py-5">
-    <div class="container">
-      <div class="row align-items-center gy-4">
-        <div class="col-lg-7">
-          <h1 class="display-5 fw-bold">Hi, I’m Ghali!</h1>
-          <p class="lead text-secondary">
-            MBA candidate with a B.S. in Software Engineering focused on data-driven outcomes. I build full-stack apps, ML (AI) models, and Power BI dashboards for financial analysis. I bridge tech and business to turn data into decisions.
-          </p>
-          <div class="d-flex gap-2">
-            <a class="btn btn-brand btn-lg" href="#projects">See My Work</a>
-            <a class="btn btn-outline-primary btn-lg" href="#resume">Download Resume</a>
-          </div>
-        </div>
-        <div class="col-lg-5 text-center">
-          <img src="assets/images/headshot.jpg" class="img-fluid rounded-4 shadow-sm"
-               alt="Ghali headshot" onerror="this.style.display='none'">
-        </div>
+  <!-- Icons, reused with <svg><use href="#i-name"></use></svg> -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5.5-5.5L19 12l-5.5 5.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M14.6 12.6a4.6 4.6 0 1 0 .4 4.2h-3.4M22.6 11.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2z"/></svg>
+        <span>Ghali Ouaritini</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch between light and dark theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Projects -->
-  <section id="projects" class="py-5 bg-light">
-    <div class="container">
-      <div class="d-flex align-items-center justify-content-between mb-3">
-        <h2 class="fw-bold m-0">Projects</h2>
-        <span class="text-muted">Selected work</span>
-      </div>
-
-      <div class="row g-4">
-        <!-- Client Websites CARD -->
-        <div class="col-md-6 col-lg-4">
-          <div class="card project-card h-100 border-0 shadow-sm rounded-4 position-relative">
-            <img src="assets/images/scope.png" class="card-img-top rounded-top-4"
-                 alt="Scope House and Kalam websites preview" loading="lazy" onerror="this.style.display='none'">
-            <div class="card-body">
-              <h5 class="card-title">Client Websites</h5>
-              <p class="card-text text-secondary mb-3">
-                Designed and developed modern retail websites for Scope House and Kalam, focused on responsive design,
-                e-commerce functionality, and strong brand presentation.
-              </p>
-              <div class="small mb-2">
-                <span class="badge text-bg-light border">HTML</span>
-                <span class="badge text-bg-light border">CSS</span>
-                <span class="badge text-bg-light border">JavaScript</span>
-                <span class="badge text-bg-light border">Next.js</span>
-                <span class="badge text-bg-light border">Shopify</span>
-                <span class="badge text-bg-light border">Liquid</span>
-              </div>
-              <a href="projects/websites.html" class="stretched-link" aria-label="View Client Websites details"></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- BoneChecker CARD -->
-        <div class="col-md-6 col-lg-4">
-          <div class="card project-card h-100 border-0 shadow-sm rounded-4 position-relative">
-            <img src="assets/images/bonecheck.jpg" class="card-img-top rounded-top-4"
-                 alt="BoneChecker app preview" loading="lazy" onerror="this.style.display='none'">
-            <div class="card-body">
-              <h5 class="card-title">BoneChecker (Capstone)</h5>
-              <p class="card-text text-secondary mb-3">
-                Web and mobile app for forensic professionals that uses machine learning to identify and distinguish human from non-human bones in the field.
-              </p>
-              <div class="small mb-2">
-                <span class="badge text-bg-light border">Python</span>
-                <span class="badge text-bg-light border">Web App</span>
-                <span class="badge text-bg-light border">Mobile App</span>
-                <span class="badge text-bg-light border">Expo GO</span>
-                <span class="badge text-bg-light border">MongoDB</span>
-                <span class="badge text-bg-light border">React Native</span>
-                <span class="badge text-bg-light border">Node JS</span>
-              </div>
-              <a href="projects/bone-checker.html" class="stretched-link" aria-label="View BoneChecker details"></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- GrooveCircle CARD -->
-        <div class="col-md-6 col-lg-4">
-          <div class="card project-card h-100 border-0 shadow-sm rounded-4 position-relative">
-            <img src="assets/images/Groovecircle.jpeg" class="card-img-top rounded-top-4"
-                 alt="GrooveCircle preview" loading="lazy" onerror="this.style.display='none'">
-            <div class="card-body">
-              <h5 class="card-title">GrooveCircle</h5>
-              <p class="card-text text-secondary mb-3">
-                Spotify OAuth chatroom with MongoDB user storage and playlist sync. The app connects music and people by letting users log in with Spotify, share playlists, and interact in real time.
-              </p>
-              <div class="small mb-2">
-                <span class="badge text-bg-light border">Node.js</span>
-                <span class="badge text-bg-light border">GitHub Actions</span>
-                <span class="badge text-bg-light border">Express</span>
-                <span class="badge text-bg-light border">MongoDB</span>
-                <span class="badge text-bg-light border">Spotify API</span>
-                <span class="badge text-bg-light border">JWT / OAuth</span>
-              </div>
-              <a href="projects/groovecircle.html" class="stretched-link" aria-label="View GrooveCircle details"></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- StockTipper CARD -->
-        <div class="col-md-6 col-lg-4">
-          <div class="card project-card h-100 border-0 shadow-sm rounded-4 position-relative">
-            <img src="assets/images/stocktripper.png" class="card-img-top rounded-top-4"
-                 alt="StockTipper preview" loading="lazy" onerror="this.style.display='none'">
-            <div class="card-body">
-              <h5 class="card-title">StockTipper</h5>
-              <p class="card-text text-secondary mb-3">
-                ML classifier for short-term AAPL direction; tested with simulated trades.
-              </p>
-              <div class="small mb-2">
-                <span class="badge text-bg-light border">Python</span>
-                <span class="badge text-bg-light border">Streamlit</span>
-                <span class="badge text-bg-light border">scikit-learn</span>
-                <span class="badge text-bg-light border">Keras</span>
-              </div>
-              <a href="projects/stocktripper.html" class="stretched-link" aria-label="View StockTipper details"></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- RPS Gesture CARD -->
-        <div class="col-md-6 col-lg-4">
-          <div class="card project-card h-100 border-0 shadow-sm rounded-4 position-relative">
-            <img src="assets/images/RPS.png" class="card-img-top rounded-top-4"
-                 alt="RPS gesture recognition" loading="lazy" onerror="this.style.display='none'">
-            <div class="card-body">
-              <h5 class="card-title">RPS Gesture Recognition</h5>
-              <p class="card-text text-secondary mb-3">
-                Interactive game using real-time hand tracking (MediaPipe).
-              </p>
-              <div class="small mb-2">
-                <span class="badge text-bg-light border">Python</span>
-                <span class="badge text-bg-light border">MediaPipe</span>
-                <span class="badge text-bg-light border">OpenCV</span>
-              </div>
-              <a href="projects/rps.html" class="stretched-link" aria-label="View RPS Gesture details"></a>
-            </div>
-          </div>
-        </div>
-      </div><!-- /row -->
-    </div>
-  </section>
-
-  <!-- Résumé -->
-  <section id="resume" class="py-5">
-    <div class="container">
-      <div class="row g-4 align-items-center">
-        <div class="col-lg-7">
-          <h2 class="fw-bold">Resume</h2>
-          <p class="text-secondary">
-            MBA Student • BSc in Software Engineering • Data Visualization Technician • ML & Web projects.
-          </p>
-          <div class="d-flex gap-2">
-            <a class="btn btn-brand" href="assets/docs/Ghali%20Ouaritini%20Resume.pdf" download>
-              <i class="bi bi-file-earmark-arrow-down me-1"></i>Download PDF
+  <main id="main" tabindex="-1">
+    <!-- ================= Hero ================= -->
+    <section id="top" class="hero" aria-labelledby="hero-name">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-name">Ghali Ouaritini</h1>
+          <p class="hero-headline">Software engineer &amp; MBA building data pipelines, dashboards, and AI tools that teams actually use.</p>
+          <ul class="hero-sub">
+            <li>MBA, Penn State Behrend (Dec 2026)</li>
+            <li>B.S. Software Engineering, Penn State (May 2025)</li>
+            <li>Erie, PA · Open to relocation and remote</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">View my work</a>
+            <a class="btn" href="assets/Ghali_Ouaritini_Resume.pdf" download="Ghali Ouaritini.pdf">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Download resume
             </a>
-            <a class="btn btn-outline-secondary" href="assets/docs/Ghali%20Ouaritini%20Resume.pdf" target="_blank" rel="noopener">
-              <i class="bi bi-box-arrow-up-right me-1"></i>View Online
+            <div class="icon-pair">
+              <a class="icon-btn icon-btn-bordered" href="https://linkedin.com/in/ghaliouaritini" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">
+                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
+              </a>
+              <a class="icon-btn icon-btn-bordered" href="https://github.com/GhaliO" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">
+                <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative drawing, not real data: scattered points become one clean line. -->
+        <figure class="hero-visual" role="img" aria-label="Illustration: scattered data points are collected, cleaned and validated until they form one clear line.">
+          <svg viewBox="0 0 560 320" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="hv-fade" x1="150" x2="420" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop class="hv-stop-0" offset="0"/><stop class="hv-stop-1" offset="1"/></linearGradient>
+            </defs>
+            <g class="hv-grid"><path d="M140 8V312"/><path d="M280 8V312"/><path d="M420 8V312"/></g>
+            <path class="hv-area" d="M420 312 L420 106.5 428 102.8 436 99.5 444 96.5 452 93.8 460 91.6 468 89.8 476 88.4 484 87.3 492 86.6 500 86.3 508 86.3 516 86.7 524 87.2 532 88.0 540 89.0 548 90.0 L548 312Z"/>
+            <path class="hv-line" d="M150 182.4 158 183.5 166 184.6 174 185.8 182 186.9 190 188.0 198 189.0 206 189.7 214 190.3 222 190.6 230 190.6 238 190.2 246 189.5 254 188.5 262 187.0 270 185.2 278 182.9 286 180.3 294 177.3 302 173.9 310 170.1 318 166.1 326 161.8 334 157.3 342 152.5 350 147.7 358 142.7 366 137.7 374 132.7 382 127.7 390 122.9 398 118.2 406 113.7 414 109.5 422 105.6 430 102.0 438 98.7 446 95.8 454 93.2 462 91.1 470 89.4 478 88.1 486 87.1 494 86.5 502 86.3 510 86.4 518 86.8 526 87.4 534 88.2 546 89.7"/>
+            <g class="hv-raw"><circle cx="64" cy="185" r="4"/><rect x="115" y="149" width="8" height="8"/><path d="M33 179l5 9h-10z"/><path class="hv-x" d="M81 238l8 8m0-8l-8 8"/><circle cx="23" cy="134" r="4"/><rect x="19" y="265" width="8" height="8"/><path d="M92 37l5 9h-10z"/><path class="hv-x" d="M122 282l8 8m0-8l-8 8"/><circle cx="88" cy="195" r="4"/><rect x="26" y="50" width="8" height="8"/><path d="M73 45l5 9h-10z"/><path class="hv-x" d="M30 108l8 8m0-8l-8 8"/><circle cx="15" cy="181" r="4"/><rect x="59" y="256" width="8" height="8"/><path d="M72 199l5 9h-10z"/><path class="hv-x" d="M61 106l8 8m0-8l-8 8"/><circle cx="109" cy="217" r="4"/><rect x="45" y="99" width="8" height="8"/><path d="M46 57l5 9h-10z"/></g>
+            <g class="hv-clean"><circle cx="241" cy="176" r="4"/><circle cx="263" cy="226" r="4"/><circle cx="154" cy="146" r="4"/><circle cx="258" cy="182" r="4"/><circle cx="162" cy="198" r="4"/><circle cx="243" cy="160" r="4"/><circle cx="164" cy="162" r="4"/><circle cx="166" cy="130" r="4"/><circle cx="218" cy="182" r="4"/><circle cx="176" cy="212" r="4"/><circle cx="178" cy="157" r="4"/><circle cx="189" cy="232" r="4"/></g>
+            <g class="hv-valid"><circle cx="298" cy="163" r="4"/><circle cx="322" cy="173" r="4"/><circle cx="346" cy="142" r="4"/><circle cx="370" cy="145" r="4"/><circle cx="394" cy="115" r="4"/></g>
+            <g class="hv-final"><circle cx="444" cy="96" r="4.5"/><circle cx="478" cy="88" r="4.5"/><circle cx="512" cy="86" r="4.5"/><circle cx="546" cy="90" r="4.5"/></g>
+          </svg>
+          <div class="hero-stages" aria-hidden="true"><span>collect</span><span>clean</span><span>validate</span><span>refresh</span></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= About ================= -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="wrap split">
+        <h2 id="about-title">About</h2>
+        <div class="split-body reveal">
+          <div class="about-id">
+            <!-- PHOTO: start. To remove the photo, delete from here to "PHOTO: end". Nothing else depends on it. -->
+            <img class="headshot" src="assets/images/headshot.webp" alt="Portrait of Ghali Ouaritini" width="112" height="112" loading="lazy">
+            <!-- PHOTO: end -->
+            <div>
+              <p class="about-name">Ghali Ouaritini</p>
+              <p class="about-role">Data, BI &amp; AI engineering</p>
+            </div>
+          </div>
+          <p class="prose">I have a software engineering degree and an MBA, so I sit between the technical team and the business. I like taking a messy manual process, automating it, and handing the team something reliable they can run themselves. Recently that has meant an AI assistant used by a federal technology sales team, automated data pipelines behind a published economic index, and a university-wide Power BI dashboard. I'm looking for data analyst, BI, business analyst, and AI deployment roles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Experience ================= -->
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="wrap split">
+        <h2 id="experience-title">Experience</h2>
+        <ol class="split-body timeline">
+          <li class="job reveal">
+            <p class="job-dates">May 2026 – Present</p>
+            <h3>Federal Technology Solutions Intern (Sales Development)</h3>
+            <p class="job-org">Federal Resources Corporation</p>
+            <ul class="job-points">
+              <li>Built and deployed an LLM-powered assistant that summarizes government bid documents and drafts customer emails, <strong>saving the team about 10 hours a week</strong>.</li>
+              <li>Qualify federal technology opportunities by analyzing requirements and compliance, support pricing on <strong>deals over $300K</strong>, and maintain HubSpot CRM pipeline data.</li>
+            </ul>
+          </li>
+          <li class="job reveal">
+            <p class="job-dates">Aug 2025 – Dec 2026</p>
+            <h3>Graduate Research Assistant</h3>
+            <p class="job-org">Economic Research Institute of Erie (ERIE)</p>
+            <ul class="job-points">
+              <li>Automated collection, cleaning, validation, and refresh of regional, state, and national economic indicators (Python, Excel, Power BI, DAX) feeding the publicly published ERIE Leading Index and ERIE Guide to the Erie Economy.</li>
+              <li><strong>Helped design and build the institute's website</strong>, <a href="https://eriedata.bd.psu.edu/" target="_blank" rel="noopener">eriedata.bd.psu.edu</a>.</li>
+              <li><strong>Credited on the ERIE Leading Index</strong>, <a href="https://eriedata.bd.psu.edu/files/2026/12/ELI-41-Fall-2026.Final_.pdf" target="_blank" rel="noopener">Fall 2026 edition (PDF)</a>.</li>
+            </ul>
+          </li>
+          <li class="job reveal">
+            <p class="job-dates">Oct 2024 – May 2025</p>
+            <h3>Data Visualization Student Technician</h3>
+            <p class="job-org">Penn State Behrend IT</p>
+            <ul class="job-points">
+              <li>Built a university-wide Power BI dashboard (enrollment, finance, housing, degrees) used by faculty and committees.</li>
+              <li>Automated departments' reporting and data refresh, <strong>cutting report-generation time by 30%</strong>.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= Projects (cards come from js/projects.js) ================= -->
+    <section id="projects" class="section section-tint" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="projects-title">Projects</h2>
+          <p>Data, AI and analysis work first. Open any card for the full case study.</p>
+        </div>
+        <div id="featured-projects" class="grid grid-featured"></div>
+        <h3 class="grid-title">Other projects</h3>
+        <div id="other-projects" class="grid grid-other"></div>
+        <noscript><p>The project cards need JavaScript. You can also see my work on <a href="https://github.com/GhaliO">GitHub</a> or in my <a href="assets/Ghali_Ouaritini_Resume.pdf">resume</a>.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ================= Skills ================= -->
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="wrap split">
+        <h2 id="skills-title">Skills</h2>
+        <div class="split-body skills">
+          <div class="skill-group reveal">
+            <h3>Data &amp; Analytics</h3>
+            <ul class="chips">
+              <li>SQL</li><li>Python (pandas, statsmodels, matplotlib)</li><li>Excel</li><li>DAX</li><li>ETL / data pipelines</li><li>Power BI</li><li>Tableau</li><li>KPI dashboards</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>AI Engineering</h3>
+            <ul class="chips">
+              <li>LLM applications</li><li>Prompt engineering</li><li>Agentic coding (Claude Code, Cursor, GitHub Copilot)</li><li>REST APIs</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Statistics</h3>
+            <ul class="chips">
+              <li>Regression analysis</li><li>Hypothesis testing</li><li>Model diagnostics</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Business Analysis</h3>
+            <ul class="chips">
+              <li>Requirements elicitation</li><li>BPMN</li><li>ERD / data modeling</li><li>BRDs</li><li>ROI / NPV business cases</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Software</h3>
+            <ul class="chips">
+              <li>JavaScript</li><li>Node.js</li><li>React Native</li><li>Next.js</li><li>MongoDB</li><li>Git / GitHub</li><li>Stata</li><li>HubSpot CRM</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Certifications and leadership ================= -->
+    <section id="certifications" class="section" aria-labelledby="certs-title">
+      <div class="wrap split">
+        <h2 id="certs-title">Certifications &amp; leadership</h2>
+        <ul class="split-body certs reveal">
+          <li><strong>Fundamentals of Deep Learning</strong><span>NVIDIA</span></li>
+          <li><strong>Data Visualization &amp; Analytics</strong><span>LinkedIn Learning</span></li>
+          <li><strong>Project Lead</strong><span>IEEE</span></li>
+          <li><strong>Penn State Hackathon Finalist</strong><span>ACM Club</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Resume ================= -->
+    <!-- To update the resume, replace assets/Ghali_Ouaritini_Resume.pdf and keep that exact file name. -->
+    <section id="resume" class="section" aria-labelledby="resume-title">
+      <div class="wrap split">
+        <h2 id="resume-title">Resume</h2>
+        <div class="split-body reveal">
+          <p class="prose">My experience, education and skills in one PDF.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="assets/Ghali_Ouaritini_Resume.pdf" download="Ghali Ouaritini.pdf">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Download PDF
+            </a>
+            <a class="btn" href="assets/Ghali_Ouaritini_Resume.pdf" target="_blank" rel="noopener" aria-label="View online (opens the PDF in a new tab)">
+              View online<svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
             </a>
           </div>
         </div>
-        <div class="col-lg-5 text-center">
-          <!-- Optional QR image -->
+      </div>
+    </section>
+
+    <!-- ================= Contact ================= -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="wrap split">
+        <h2 id="contact-title">Contact</h2>
+        <div class="split-body reveal">
+          <p class="contact-email"><a href="mailto:ghaliouaritinii@gmail.com">ghaliouaritinii@gmail.com</a></p>
+          <p class="prose">Based in Erie, PA. Open to relocation and remote.</p>
+          <div class="actions">
+            <a class="btn" href="https://linkedin.com/in/ghaliouaritini" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn
+            </a>
+            <a class="btn" href="https://github.com/GhaliO" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>GitHub
+            </a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Floating Contact Button (mobile) -->
-  <div class="contact-fab d-lg-none">
-    <button class="btn btn-brand btn-lg rounded-circle shadow" data-bs-toggle="offcanvas" data-bs-target="#contactOffcanvas" aria-label="Contact">
-      <i class="bi bi-chat-dots-fill"></i>
-    </button>
-  </div>
-
-  <!-- Offcanvas Contact Panel -->
-  <div class="offcanvas offcanvas-end" tabindex="-1" id="contactOffcanvas">
-    <div class="offcanvas-header">
-      <h5 class="offcanvas-title">Contact</h5>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-    </div>
-    <div class="offcanvas-body d-flex flex-column gap-2">
-      <a class="text-decoration-none" href="mailto:gmo5150@psu.edu"><i class="bi bi-envelope-fill me-2"></i>gmo5150@psu.edu</a>
-      <a class="text-decoration-none" href="https://www.linkedin.com/in/ghaliouaritini/" target="_blank" rel="noopener"><i class="bi bi-linkedin me-2"></i>LinkedIn</a>
-      <a class="text-decoration-none" href="https://github.com/GhaliO" target="_blank" rel="noopener"><i class="bi bi-github me-2"></i>github.com/GhaliO</a>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="py-4 border-top mt-5">
-    <div class="container text-center small text-muted">
-      <div class="d-flex justify-content-center gap-3 mb-2">
-        <a href="mailto:gmo5150@psu.edu" class="footer-icon" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
-        <a href="https://www.linkedin.com/in/ghaliouaritini/" target="_blank" rel="noopener" class="footer-icon" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-        <a href="https://github.com/GhaliO" target="_blank" rel="noopener" class="footer-icon" aria-label="GitHub"><i class="bi bi-github"></i></a>
-        <a href="#contactOffcanvas" data-bs-toggle="offcanvas" title="More" aria-label="More contact"><i class="bi bi-person-lines-fill"></i></a>
-      </div>
-      <div>© <span id="year"></span> Ghali Ouaritini • Built with Bootstrap 5</div>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© 2026 Ghali Ouaritini</p>
+      <a href="#top">Back to top</a>
     </div>
   </footer>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <!-- BoneChecker MODAL -->
-  <div class="modal fade" id="bonecheckerModal" tabindex="-1" aria-labelledby="bonecheckerLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-      <div class="modal-content rounded-4 border-0 shadow">
-        <div class="modal-header">
-          <h5 class="modal-title" id="bonecheckerLabel">BoneChecker — AI-Assisted Bone Identifier</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <div id="bonecheckerCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
-            <div class="carousel-inner rounded-3 border">
-              <div class="carousel-item active">
-                <img src="assets/images/bonecheck.jpg" class="d-block w-100" alt="BoneChecker interface screen" loading="lazy">
-              </div>
-              <div class="carousel-item">
-                <img src="assets/images/bonecheck2.png" class="d-block w-100" alt="BoneChecker classification result screen" loading="lazy">
-              </div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#bonecheckerCarousel" data-bs-slide="prev" aria-label="Previous">
-              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#bonecheckerCarousel" data-bs-slide="next" aria-label="Next">
-              <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            </button>
-          </div>
-
-          <ul class="mb-3">
-            <li>Purpose: help field teams quickly flag <strong>human vs. non-human</strong> bones.</li>
-            <li>Model: <strong>CNN</strong> trained on 2D/3D scans; optimized for mobile inference.</li>
-            <li>Role: ML modeling, evaluation with domain experts, UX for field use.</li>
-            <li>Stack: Python, TensorFlow/Keras; prototyped in Google Colab.</li>
-          </ul>
-
-          <div class="d-flex gap-2">
-            <a class="btn btn-brand" target="_blank" rel="noopener"
-               href="https://sites.psu.edu/behrendseniordesign/2025/04/30/bone-checker-ai-assisted-bone-identifier/">
-              View School Page
-            </a>
-            <a class="btn btn-outline-secondary" target="_blank" rel="noopener"
-               href="https://github.com/GhaliO">GitHub</a>
-          </div>
-        </div>
-      </div>
+  <!-- Case-study pop-up. js/main.js fills it from js/projects.js. -->
+  <dialog id="case-study" class="case" aria-labelledby="case-title">
+    <div class="case-bar">
+      <p id="case-context" class="tag-label"></p>
+      <button id="case-close" class="icon-btn" type="button" aria-label="Close case study">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
     </div>
-  </div>
-
-  <!-- Small JS -->
-  <script src="js/main.js"></script>
+    <div id="case-body" class="case-body" tabindex="0" role="region" aria-labelledby="case-title"></div>
+  </dialog>
 </body>
 </html>
